@@ -1,0 +1,170 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin"><style>
+                body { margin: 0; padding: 0; background-color: #1A2C38; }
+                .stk-promo-wrapper { 
+                    --stk-color-primary: #1A2C38; 
+                    --stk-color-secondary: #0F212E; 
+                    --stk-color-accent: #007bff;
+                    --stk-color-accent-hover: #0056b3; 
+                    --stk-color-accent-text: #ffffff;
+                    --stk-color-accent-hover-text: #ffffff;
+                    --stk-color-text: #b1bad3; 
+                    --stk-color-text-primary: #ffffff; 
+                    --stk-h2-underline: #007bff;
+                    --stk-acc-bg: #1c2838;
+                    --stk-acc-hover: #2f4553;
+                    --stk-acc-border: #cccccc;
+                    --stk-acc-text: #ffffff;
+                    --title-transform: none;
+                    --stk-font-base: "Proxima Nova", 'Helvetica', Arial, sans-serif; 
+                    --stk-border-radius: 10px; 
+                    --stk-shadow: 0 2px 8px rgba(0, 0, 0, 0.10); 
+                    
+                    font-family: var(--stk-font-base); 
+                    color: var(--stk-color-text); 
+                    background: var(--stk-color-primary); 
+                    line-height: 1.5;
+                    font-size: 14px;
+                    position: relative;
+                }
+                .stk-promo-wrapper *, .stk-promo-wrapper *::before, .stk-promo-wrapper *::after { box-sizing: border-box; margin: 0; padding: 0; } 
+                
+                .stk-promo-wrapper a { color: var(--stk-color-text-primary) !important; text-decoration: none !important; font-weight: bold !important; } 
+                .stk-promo-wrapper a:not(.stk-btn-cta):not(.stk-btn-cta-card):hover { opacity: 0.8 !important; } 
+                
+                .stk-promo-wrapper .stk-container { max-width: 650px; margin: 0 auto; padding: 1rem 1rem; } 
+                
+                .stk-promo-wrapper .promo-hero { margin-bottom: 15px; text-align: center; } 
+                .stk-promo-wrapper .promo-hero h1 { margin-bottom: 1rem; font-size: 1.6rem; color: var(--stk-color-text-primary); text-transform: var(--title-transform); font-weight: 900;} 
+                @media (min-width: 601px) { .stk-promo-wrapper .promo-hero h1 { font-size: 2rem; } } 
+                .stk-promo-wrapper .promo-hero img { width: 90vw; max-width: 650px; display: block; margin: 0 auto; border-radius: var(--stk-border-radius); box-shadow: var(--stk-shadow); } 
+                
+                .stk-promo-wrapper .promo-info { margin: 0 0 1rem 0; } 
+                .stk-promo-wrapper .hover-subtitulo { position: relative; display: inline-block; transition: color 0.3s ease; cursor: pointer; color: var(--stk-color-text-primary); font-size: 1.25rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.5px; margin:0; text-transform: var(--title-transform); } 
+                .stk-promo-wrapper .hover-subtitulo::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--stk-h2-underline); transition: all 0.4s ease; } 
+                .stk-promo-wrapper .hover-subtitulo:hover { color: var(--stk-color-text-primary); text-shadow: 0 0 10px rgba(255, 255, 255, 0.4); } 
+                .stk-promo-wrapper .hover-subtitulo:hover::after { width: 100%; } 
+                
+                .stk-promo-wrapper .intro-paragraph { color: var(--stk-color-text); font-size: 16px; line-height: 1.5; text-transform: none !important;}
+                .stk-promo-wrapper .intro-paragraph p { margin-bottom: 10px; }
+                .stk-promo-wrapper .intro-paragraph a { color: var(--stk-color-text-primary) !important; text-decoration: none !important; font-weight: bold !important; }
+                .stk-promo-wrapper p { font-size: 16px; line-height: 1.5; color: var(--stk-color-text); }
+
+                /* HORIZONTAL CARDS (STEPS) */
+                .stk-promo-wrapper .horizontal-cards { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: stretch; justify-content: center; } 
+                .stk-promo-wrapper .h-card { flex: 1 1 200px; display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem; background: var(--stk-color-secondary); border-radius: var(--stk-border-radius); box-shadow: var(--stk-shadow); text-align: center; overflow-wrap: break-word; word-break: break-word; min-width: 0; } 
+                .stk-promo-wrapper .circle-number { width: 36px; height: 36px; border: 2px solid var(--stk-color-text-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: var(--stk-color-text-primary); background-color: transparent; margin-bottom: 10px; } 
+                .stk-promo-wrapper .circle-emoji { font-size: 32px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; line-height: 1; }
+                .stk-promo-wrapper .step-custom-icon { max-width: 48px; max-height: 48px; object-fit: contain; margin-bottom: 10px; border-radius: 8px; }
+                
+                .stk-promo-wrapper .step-content { width: 100%; text-align: center; flex-grow: 1; display: flex; flex-direction: column;}
+                .stk-promo-wrapper .step-content p { margin: 0 0 10px 0; font-size: 16px; line-height: 1.5; color: var(--stk-color-text); text-align: center; overflow-wrap: break-word; word-break: break-word; }
+                .stk-promo-wrapper .step-content ul { padding-left: 20px; text-align: left; margin: 10px 0;}
+
+                /* INFO CARDS */
+                .stk-promo-wrapper .ic-container { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+                .stk-promo-wrapper .ic-card { display: flex; align-items: center; background: #132a3a; padding: 18px; border-radius: var(--stk-border-radius); gap: 18px; box-shadow: var(--stk-shadow); }
+                .stk-promo-wrapper .ic-icon { min-width: 70px; height: 70px; background: #1c3a4d; border-radius: var(--stk-border-radius); display: flex; align-items: center; justify-content: center; padding: 10px; flex-shrink: 0; }
+                .stk-promo-wrapper .ic-icon img { width: 100%; height: 100%; object-fit: contain; }
+                .stk-promo-wrapper .ic-text { flex: 1; min-width: 0; }
+                .stk-promo-wrapper .ic-text h3 { color: var(--stk-color-text-primary); margin: 0 0 4px 0; font-size: 16px; font-weight: 700; text-transform: var(--title-transform); }
+                .stk-promo-wrapper .ic-text p { margin: 0; color: var(--stk-color-text); font-size: 16px; line-height: 1.4; }
+                .stk-promo-wrapper .ic-action { flex-shrink: 0; }
+                .stk-promo-wrapper .ic-btn { display: inline-block; background: var(--stk-color-accent); color: var(--stk-color-accent-text) !important; padding: 10px 18px; border-radius: 8px; text-decoration: none !important; font-weight: 600 !important; font-size: 14px; transition: background 0.25s, transform 0.15s; }
+                .stk-promo-wrapper .ic-btn:hover { background: var(--stk-color-accent-hover) !important; color: var(--stk-color-accent-hover-text) !important; transform: translateY(-1px); }
+                @media (max-width: 600px) {
+                    .stk-promo-wrapper .ic-card { flex-direction: column; align-items: flex-start; }
+                    .stk-promo-wrapper .ic-icon { width: 60px; height: 60px; min-width: 60px; }
+                    .stk-promo-wrapper .ic-action { width: 100%; margin-top: 10px; }
+                    .stk-promo-wrapper .ic-btn { display: block; width: 100%; text-align: center; }
+                }
+
+                /* SLIDERS & VIDEOS */
+                .stk-promo-wrapper .stk-video-container { position: relative; width: 100%; max-width: 800px; margin: 30px auto; padding-bottom: 56.25%; height: 0; }
+                .stk-promo-wrapper .stk-video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px; } 
+                .stk-promo-wrapper .stk-yt-cover { position: relative; display: block; max-width: 800px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.4); text-decoration: none !important; }
+                .stk-promo-wrapper .stk-yt-cover img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; }
+                .stk-promo-wrapper .stk-yt-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 68px; height: 68px; background: rgba(0,0,0,0.72); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 28px; padding-left: 5px; transition: background 0.2s ease, transform 0.2s ease; pointer-events: none; }
+                .stk-promo-wrapper .stk-yt-cover:hover .stk-yt-play { background: #ff0000; transform: translate(-50%,-50%) scale(1.1); }
+                .stk-promo-wrapper .slider-wrapper { width: 100%; text-align: center; margin: 20px 0; }
+                .stk-promo-wrapper .image-container { display: flex; max-width: 100%; overflow-x: auto; gap: 15px; padding: 10px 5px; scroll-behavior: smooth; } 
+                .stk-promo-wrapper .image-container::before, .stk-promo-wrapper .image-container::after { content: ''; margin: auto; }
+                .stk-promo-wrapper .image-container a { flex: 0 0 auto; display: inline-block; line-height: 0; }
+                .stk-promo-wrapper .image-container img { width: 150px !important; min-width: 150px; max-width: 150px; height: auto !important; border-radius: 12px; transition: transform 0.2s ease; box-shadow: 0 4px 8px rgba(0,0,0,0.2); flex-shrink: 0; display: block; } 
+                .stk-promo-wrapper .image-container a:hover img { transform: scale(1.05) translateY(-5px); } 
+                .stk-promo-wrapper .image-container::-webkit-scrollbar { height: 6px; } 
+                .stk-promo-wrapper .image-container::-webkit-scrollbar-track { background: transparent; } 
+                .stk-promo-wrapper .image-container::-webkit-scrollbar-thumb { background: #475a6b; border-radius: 10px; } 
+                .stk-promo-wrapper .image-container::-webkit-scrollbar-thumb:hover { background: #557086; } 
+                
+                /* CTAS */
+                .stk-promo-wrapper .cta-promo { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; margin: 25px 0; width: 100%; } 
+                @media (max-width: 480px) {
+                    .stk-promo-wrapper .cta-promo .stk-btn-cta:not(:only-child) { flex: 1 1 auto; min-width: 0 !important; padding: 12px 14px !important; font-size: 13px !important; white-space: nowrap; }
+                }
+                .stk-promo-wrapper .stk-btn-cta { display: inline-block !important; padding: 13px 30px !important; background-color: var(--stk-color-accent) !important; color: var(--stk-color-accent-text) !important; font-family: 'Proxima Nova', sans-serif; font-weight: 900 !important; border: none; border-radius: 8px !important; cursor: pointer; text-align: center; text-decoration: none !important; text-transform: var(--title-transform) !important; transition: 0.2s ease !important; min-width: 170px; font-size: 14px !important;}
+                .stk-promo-wrapper .stk-btn-cta:hover, .stk-promo-wrapper .stk-btn-cta:focus, .stk-promo-wrapper .stk-btn-cta:active { transform: translateY(-2px); color: var(--stk-color-accent-hover-text) !important; background-color: var(--stk-color-accent-hover) !important;}
+                
+                /* CARDS INDIVIDUAL CTA */
+                .stk-promo-wrapper .stk-btn-cta-card { display: inline-block !important; padding: 10px 20px !important; background-color: var(--stk-color-accent) !important; color: var(--stk-color-accent-text) !important; font-family: 'Proxima Nova', sans-serif; font-weight: 600 !important; border: none; border-radius: 8px !important; cursor: pointer; text-align: center; text-decoration: none !important; text-transform: var(--title-transform) !important; transition: 0.2s ease !important; font-size: 14px !important;}
+                .stk-promo-wrapper .stk-btn-cta-card:hover, .stk-promo-wrapper .stk-btn-cta-card:focus, .stk-promo-wrapper .stk-btn-cta-card:active { transform: translateY(-2px); color: var(--stk-color-accent-hover-text) !important; background-color: var(--stk-color-accent-hover) !important;}
+
+                /* ACCORDION & TYC */
+                .stk-promo-wrapper .stk-accordion { width: 100%; margin: 0; } 
+                .stk-promo-wrapper .stk-accordion input { display: none; } 
+                .stk-promo-wrapper .stk-accordion label { display: block; padding: 1em 1.5em; background: #1c2838; border-radius: 10px; border: 1px solid #ccc; cursor: pointer; color: #ffffff; font-size: 16px; font-weight: 700; text-align: center; transition: 0.18s var(--stk-ease, cubic-bezier(0.4,0,0.2,1)); text-transform: var(--title-transform); margin: 0 0 0.5em 0; } 
+                .stk-promo-wrapper .stk-accordion label:hover { background: #2f4553; filter: none; }
+                .stk-promo-wrapper .stk-accordion .content { display: none; padding: 15px; background: var(--stk-color-secondary); border-radius: 10px; } 
+                .stk-promo-wrapper .stk-accordion input:checked ~ .content { display: block; padding: 1.5em 1rem; } 
+                
+                .stk-promo-wrapper .unordered { list-style: disc; text-align: left; padding-left: 40px; margin: 10px 0; } 
+                .stk-promo-wrapper .unordered .unordered { list-style-type: circle; padding-left: 30px; margin-top: 5px; } 
+                .stk-promo-wrapper .lists { margin: 10px 5px; text-align: justify; line-height: 1.4; color: var(--stk-color-text) !important; font-size: 16px; } 
+                @media (min-width: 601px) { .stk-promo-wrapper .lists { margin: 10px 10px 5px 30px; } }
+                
+                .stk-promo-wrapper table { width: 100%; border-collapse: collapse; margin: 15px auto; } 
+                .stk-promo-wrapper td { text-align: center; padding: 15px; color: var(--stk-color-text); border: none !important; font-size: 16px; }
+                .stk-promo-wrapper tr:nth-child(even) { background-color: #1a2c38; } 
+                .stk-promo-wrapper tr:nth-child(odd) { background-color: #213743; } 
+                .stk-promo-wrapper th { background-color: #1a2c38; color: aliceblue !important; padding: 15px; text-align: center; font-weight: bold; border: none !important; border-bottom: 2px solid #0f212e !important; font-size: 16px; }
+                
+                .stk-promo-wrapper .stk-accordion .content h1, .stk-promo-wrapper .stk-accordion .content h2, .stk-promo-wrapper .stk-accordion .content h3, .stk-promo-wrapper .stk-accordion .content h4, .stk-promo-wrapper .stk-accordion .content h5, .stk-promo-wrapper .stk-accordion .content h6 { text-align: left !important; color: var(--stk-color-text-primary) !important; margin-top: 15px; margin-bottom: 10px; font-weight:bold; text-transform: var(--title-transform); } 
+                .stk-promo-wrapper .stk-accordion .content h1, .stk-promo-wrapper .stk-accordion .content h2 { font-size: 20px !important; } 
+                .stk-promo-wrapper .stk-accordion .content h3 { font-size: 17px !important; } 
+                .stk-promo-wrapper .stk-accordion .content h4, .stk-promo-wrapper .stk-accordion .content h5, .stk-promo-wrapper .stk-accordion .content h6 { font-size: 16px !important; } 
+                .stk-promo-wrapper .stk-accordion .content p { text-align: justify !important; margin-bottom: 10px; color: inherit; font-size: 16px; } 
+                .stk-promo-wrapper .stk-accordion .content table p { text-align: center !important; margin: 0; } 
+                .stk-promo-wrapper .stk-accordion .content table h1, .stk-promo-wrapper .stk-accordion .content table h2, .stk-promo-wrapper .stk-accordion .content table h3, .stk-promo-wrapper .stk-accordion .content table h4, .stk-promo-wrapper .stk-accordion .content table h5, .stk-promo-wrapper .stk-accordion .content table h6 { text-align: center !important; margin: 0 !important; color: var(--stk-color-text-primary) !important; }
+                
+                .stk-promo-wrapper .step-content h1, .stk-promo-wrapper .step-content h2, .stk-promo-wrapper .step-content h3, .stk-promo-wrapper .step-content h4, .stk-promo-wrapper .step-content h5, .stk-promo-wrapper .step-content h6 { text-transform: var(--title-transform); }
+                .stk-promo-wrapper table th, .stk-promo-wrapper table h1, .stk-promo-wrapper table h2, .stk-promo-wrapper table h3, .stk-promo-wrapper table h4, .stk-promo-wrapper table h5, .stk-promo-wrapper table h6 { text-transform: none !important; }
+                
+                @media (min-width: 601px) { 
+                    .stk-promo-wrapper .stk-container { padding: 1rem 0; } 
+                    .stk-promo-wrapper .horizontal-cards.layout-grid-2 .h-card { flex: 0 0 calc((100% - 1rem) / 2); max-width: calc((100% - 1rem) / 2); }
+                    .stk-promo-wrapper .horizontal-cards.layout-grid-3 .h-card { flex: 0 0 calc((100% - 2rem) / 3); max-width: calc((100% - 2rem) / 3); }
+                }
+                </style></head><body>
+                    <div class="stk-promo-wrapper">
+                        
+                        <div class="stk-container">
+                            
+                    <div class="promo-info" style="text-align: left;">
+                        <div class="intro-paragraph" style="margin-top: 15px; text-align: left;"><p><b>¡Tenemos 10 boletas extra para Stream Fighters 5! </b>A pocos días del gran evento tenemos boletas solo para los Stakers más fanáticos.&nbsp;</p><p><b>¡Tienes hasta las 11:59p.m. del 9 de noviembre de 2026!</b></p></div>
+                    </div>
+                            <div class="horizontal-cards layout-grid-3"><div class="h-card"><div class="circle-number">1</div><div class="step-content"><p>Inicia sesión y ve a tu billetera</p></div></div><div class="h-card"><div class="circle-number">2</div><div class="step-content"><p>Utiliza el código BOLETASF5</p></div></div><div class="h-card"><div class="circle-number">3</div><div class="step-content"><p>Deposita mínimo $30.000</p></div></div></div>
+                            
+                            
+                            
+                            <div class="cta-promo" style="justify-content:center;"><a href="https://stake.com.co/deportes/boxing/world/stream-fighters-5?modal=quickDepositModal" class="stk-btn-cta" target="_self">Deposita ahora</a></div>
+                            <img src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2643/BOLETASF5.webp" alt="Deposito SF5" class="promo-img" style="width: 75%; max-width: 480px; height: auto; display: block; margin: 0 auto; text-align: center;">
+                            <div class="ic-container"><div class="ic-card"><div class="ic-text"><h3>¡Tienes hasta el lunes 9 de noviembre!</h3><p>Asegúrate de ser un usuario activo y no tener ninguna restricción. Es importante que confirmes que quieres ser parte de la promoción, te contactaremos al correo electrónico y número telefónico registrado en Stake.</p></div></div></div>
+                            
+                    <div class="horizontal-cards" style="margin-bottom:0; margin-top:15px;">
+                        <div class="h-card" style="width:100%; flex:1 1 100%; display:block;">
+                            <div class="stk-accordion"><input type="checkbox" id="tyc_main"><label for="tyc_main">Términos y Condiciones ▼</label><div class="content"><h2>Código BOLETASF5 activado</h2><p>Stake Colombia S.A.S. (en adelante, “Stake Colombia”) está comprometido en ofrecerte una mejor experiencia en la plataforma stake.com.co (en adelante, la “Plataforma”) y, con el fin de fidelizar a nuestros clientes, promocionar nuestros servicios y que continúes disfrutando de tu actividad de juego, te traemos esta promoción (en adelante, la “Promoción”).</p><p>En caso de estar interesado en participar en la Promoción, por favor lee los siguientes Términos y Condiciones (en adelante, los “Términos y Condiciones”), con el fin de informarte lo que debes tener en cuenta para aprovecharla, determinar si calificas y las condiciones de aplicación de la Promoción.</p><h2>1. Vigencia de la Promoción</h2><p>La Promoción estará vigente desde el 6 de noviembre de 2026 hasta el 9 de noviembre de 2026.</p><p>Stake Colombia se reserva el derecho de modificar o cancelar la Promoción, en cualquier momento. Los Términos y Condiciones de la Promoción estarán siempre disponibles en la Plataforma, por lo que es tu responsabilidad revisarlos periódicamente para mantenerte informado sobre cualquier cambio. </p><p>En caso de cancelación de la Promoción, Stake Colombia no será responsable de compensaciones, indemnizaciones ni beneficios adicionales para los usuarios.</p><h2>2. Mecánica de la Promoción</h2><p>Los usuarios que realicen un depósito de mínimo $30.000 COP ingresando el código promocional <strong>BOLETASF5 </strong>en el campo <em>“¿Tienes un código promocional?”</em> de la sección de depósitos quedarán habilitados para participar en el sorteo. El ganador será seleccionado de forma aleatoria entre todos los usuarios que hayan cumplido los requisitos durante la vigencia de la Promoción.</p><p>El usuario ganador recibirá, para sí mismo y un (1) acompañante:</p><ul class="unordered"><li class="lists">Acceso a ubicación general para el evento Stream Fighters 5, el 14 de noviembre de 2026 en Bogotá D.C.</li></ul><p>El premio no incluye traslados, hospedaje ni ningún gasto adicional. El ganador deberá desplazarse por sus propios medios hasta el lugar del evento a la hora indicada por Stake Colombia.</p><h2>3. Requisitos para participar en la Promoción</h2><ul class="unordered"><li class="lists">Residencia y mayoría de edad: Debes residir en Colombia y encontrarte en el país al momento de participar en la Promoción. Además, debes ser mayor de edad según la normatividad colombiana vigente al momento de tu participación.</li></ul><ul class="unordered"><li class="lists">Registro y verificación: Debes estar registrado en la Plataforma y tener una cuenta de juego abierta en estado activo y verificada. Si aún no has verificado tu cuenta de juego, o si la verificación resulta rechazada, no calificarás para la Promoción. Tienes hasta treinta (30) días calendario para verificar tu cuenta, por lo que debes asegurarte de completar el proceso antes de participar en la Promoción.</li></ul><ul class="unordered"><li class="lists">Aceptación de Términos y Condiciones: Antes de acceder a la Promoción y activar tu beneficio, debes haber aceptado estos Términos y Condiciones, así como los Términos y Condiciones Generales de Stake Colombia, los cuales pueden ser consultados en el siguiente enlace:<a href="https://stake.com.co/es/terminos-y-condiciones"> https://stake.com.co/es/terminos-y-condiciones</a>. </li></ul><ul class="unordered"><li class="lists">Protección de Datos Personales: Al participar en la Promoción, aceptas el tratamiento de tus datos personales conforme a la Política de Protección de Datos de Stake Colombia. La información suministrada será utilizada exclusivamente para la gestión de la Promoción y en cumplimiento de las obligaciones legales aplicables. Puedes consultar nuestra Política de Protección y Tratamiento de Datos Personales en el siguiente enlace: <a href="https://stake.com.co/es/politica-de-proteccion"> https://stake.com.co/es/politica-de-proteccion</a>.</li></ul><h2>4. Procedimiento para activar la Promoción</h2><ol class="ordered"><li class="lists">Accede a tu cuenta de juego: Ingresa a la Plataforma e inicia sesión con tu usuario y contraseña.</li><li class="lists">Realiza tu depósito: Dirígete a la sección de depósitos, ingresa el código <strong>BOLETASF5</strong> en el campo <em>“¿Tienes un código promocional?”</em> y realiza un depósito de mínimo $30.000 COP.</li><li class="lists">Espera los resultados: Una vez finalizada la vigencia de la Promoción, se realizará el sorteo entre todos los usuarios que hayan cumplido los requisitos. Si resultas ganador, Stake Colombia te contactará para coordinar los detalles de tu asistencia, de conformidad con lo establecido en la sección 6 de estos Términos y Condiciones.</li></ol><h2>5. Exclusiones de la Promoción</h2><p>No se permitirá la participación en la Promoción, de manera enunciativa, pero no taxativa a:</p><ul class="unordered"><li class="lists">Usuarios restringidos: Usuarios con cuentas bloqueadas, restringidas, suspendidas o en proceso de verificación.</li></ul><ul class="unordered"><li class="lists">Usuarios con sanciones previas:<strong> </strong>Usuarios que hayan incumplido previamente los Términos y Condiciones de Stake Colombia o que hayan sido sancionados por fraude o actividad irregular, no podrán acceder a la Promoción.</li></ul><ul class="unordered"><li class="lists">Usuarios con restricciones legales: Usuarios que, por la regulación vigente en Colombia, no puedan acceder a este tipo de promociones, incluyendo aquellos que se encuentren autoexcluidos de la Plataforma de Stake Colombia.</li></ul><h2>6. Disposiciones generales</h2><ul class="unordered"><li class="lists">Modificaciones y cancelaciones: Stake Colombia se reserva el derecho de modificar o cancelar la Promoción en caso de fallos técnicos o cambios en las normas o regulaciones aplicables.</li></ul><ul class="unordered"><li class="lists">Exclusión de responsabilidad: Stake Colombia no será responsable por interrupciones en la conexión de internet, fallos en dispositivos o cualquier otra circunstancia externa que afecte la participación del usuario en la Promoción.</li></ul><ul class="unordered"><li class="lists"> Límite de uso: La Promoción está limitada a diez (10) usuarios que cumplan los requisitos.</li></ul><ul class="unordered"><li class="lists">Plazo para reclamaciones: Cualquier reclamación relacionada con la presente Promoción —incluyendo, entre otras, aquellas referidas a la acreditación de la Promoción— deberá ser presentada a más tardar dentro de los siete (7) días calendario siguientes a la fecha de finalización de la Promoción.</li></ul><ul class="unordered"><li class="lists">Jurisdicción: Estos Términos y Condiciones son válidos únicamente en Colombia. Está prohibido el uso de VPNs, proxies, o cualquier otro método para modificar la ubicación geográfica con el fin de acceder a la Promoción, lo cual resultará en la cancelación de la participación en la misma, y demás sanciones mencionadas en estos Términos y los Términos y Condiciones Generales de Stake Colombia.</li></ul><ul class="unordered"><li class="lists">Verificación de identidad: Stake Colombia puede solicitar información adicional en cualquier momento para validar la identidad de los usuarios, confirmar la titularidad de la cuenta de juego y verificar la legitimidad de las apuestas. El incumplimiento de estos requisitos podrá resultar en la cancelación del Promoción y/o la suspensión o cancelación de la cuenta de juego.</li><li class="lists">Responsabilidad por la entrega de boletería y experiencias VIP:</li></ul><ul class="unordered"><li class="lists">La notificación oficial de los ganadores se realizará a través de cualquiera de los siguientes canales: el chat de Servicio al Cliente de la Plataforma, correo electrónico o la cuenta oficial de WhatsApp de Stake Colombia. </li><li class="lists">Stake Colombia se comunicará con los usuarios a través de WhatsApp para asuntos relacionados con experiencias y promociones. Bajo ninguna circunstancia Stake Colombia solicitará información personal, datos bancarios o la realización de transacciones a través de este medio. Si recibes un mensaje de esta naturaleza, repórtalo de inmediato a nuestros canales oficiales de Servicio al Cliente.</li><li class="lists">El 10 de noviembre de 2026, Stake Colombia contactará al(la) ganador(a) para confirmar su asistencia al evento. El(la) ganador(a) dispondrá de un plazo máximo de doce (12) horas contadas a partir de dicho contacto para confirmar. En caso de no recibir respuesta dentro de este plazo, perderá el derecho al premio y este será asignado al siguiente ganador en turno, sin que Stake Colombia incurra en responsabilidad alguna por dicha reasignación.</li><li class="lists">El premio es estrictamente personal e intransferible. En caso de que el(la) ganador(a) no pueda asistir, deberá declinar formalmente la participación para que el premio sea reasignado. Bajo ninguna circunstancia se permitirá la cesión o transferencia del beneficio a terceros.</li></ul><ul class="unordered"><li class="lists">El premio no incluye traslados, vuelos, hospedaje ni alimentación. Será responsabilidad exclusiva del(a) ganador(a) desplazarse hasta la ciudad donde se realizará la activación y cubrir cualquier gasto relacionado con su participación.</li></ul><ul class="unordered"><li class="lists">Al aceptar el premio, el(a) ganador(a) cede de manera irrevocable a Stake Colombia, sin límite de tiempo ni territorio, sus derechos de imagen para la creación, difusión y explotación de contenido publicitario relacionado con la experiencia, en cualquier medio, canal digital o red social que Stake Colombia considere pertinente.</li></ul><ul class="unordered"><li class="lists">Stake Colombia no será responsable por retrasos, cancelaciones, cambios en la experiencia, inconvenientes de transporte, fuerza mayor, errores en la información proporcionada por el(la) ganador(a) o cualquier otra situación que se encuentre fuera del control de Stake Colombia.</li></ul><ul class="unordered"><li class="lists">Stake Colombia podrá proporcionar información adicional sobre la experiencia, incluyendo horarios y logística, únicamente con fines informativos y sin asumir responsabilidad por modificaciones, disponibilidad de los espacios, condiciones climáticas u otros factores externos que puedan afectar la experiencia.</li></ul><ul class="unordered"><li class="lists">El riesgo sobre la experiencia se transfiere al(a) ganador(a) desde el momento en que este acepta formalmente el premio y confirma su participación. Stake Colombia no garantiza la condición, disponibilidad o calidad de la experiencia más allá de lo estipulado en los Términos y Condiciones de la Promoción.</li></ul><ul class="unordered"><li class="lists">Cualquier garantía aplicable a terceros proveedores involucrados en la experiencia, incluyendo boletería o actividades, será la otorgada directamente por dichos proveedores, conforme a sus propios términos y condiciones. Stake Colombia no otorga garantías adicionales sobre el premio.</li><li class="lists">Conductas fraudulentas: Stake Colombia se reserva el derecho de cancelar tu participación en la Promoción y/o suspender o cancelar tu cuenta de juego, si detectamos conductas irregulares, fraude o acciones contrarias a la ley, a estos Términos y Condiciones o a los Términos y Condiciones Generales de Stake Colombia.</li></ul><p>Las conductas fraudulentas incluyen, pero no se limitan a:</p><ul class="unordered"><li class="lists">Uso de múltiples nombres de usuario.</li><li class="lists">Apertura de más de una (1) cuenta de juego desde la misma IP.</li><li class="lists">Registro con información falsa.</li><li class="lists">Presentación de documentos falsos o de terceros para la verificación de la cuenta de juego.</li></ul><p>En tales casos, Stake Colombia no acreditará ganancias obtenidas a través de esta Promoción.</p><ul class="unordered"><li class="lists">Reglas de juegos: Aplican las reglas establecidas en los Términos y Condiciones de cada uno de los juegos de casino disponibles en la Plataforma de Stake Colombia.</li></ul><ul class="unordered"><li class="lists">Juego responsable: La Promoción otorgada debe ser utilizada conforme a las Políticas de Juego Responsable de Stake Colombia, las cuales podrán ser consultadas en el siguiente enlace: en<a href="https://stake.com.co/es/juego-responsable"> https://stake.com.co/es/juego-responsable</a>.</li></ul><ul class="unordered"><li class="lists">Acumulación de promociones: Esta Promoción no es acumulable con otras ofertas o promociones vigentes ofrecidas por Stake Colombia, a menos que expresamente se indique lo contrario.</li></ul><p>Si tienes alguna duda o requieres información adicional, no dudes en contactarnos a través de nuestros Canales de Atención al Cliente soporte@stake.com.co.</p><p>Equipo de Stake Colombia.</p></div></div>
+                        </div>
+                    </div>
+                            
+                        </div>
+                    </div>
+                </body></html>

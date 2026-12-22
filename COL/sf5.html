@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+       /* =========================================================
+   VARIABLES
+   ========================================================= */
+
+:root {
+    /* Colors */
+    --stk-color-primary: #1a2c38;
+    --stk-color-secondary: #0F212E;
+    --stk-color-accent: #007BFF;
+    --stk-color-accordion-accent: #1a2c38;
+    --stk-color-accordion-hover-accent: #1a2c38;
+    --stk-color-hover: #105eb4;
+
+    --stk-color-text: #b1bad3;
+    --stk-color-text-primary: #ffffff;
+    --stk-color-text-secondary: #687588;
+    --stk-color-muted: #b0b3c6;
+
+    /* Typography */
+    --stk-font-base: "Proxima Nova", "Helvetica", Arial, sans-serif;
+
+    /* Borders and Shadows */
+    --stk-border-radius: 10px;
+    --stk-border-accordion: 1px solid #ccc;
+    --stk-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================================
+   RESET / BASE
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.bBEmxD {
+    padding: 0;
+}
+
+.dvTgyL {
+    margin-top: 0;
+}
+
+body {
+    font-family: var(--stk-font-base);
+    color: var(--stk-color-text);
+    background: var(--stk-color-primary);
+}
+
+p {
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.stk-container {
+    max-width: 650px;
+    min-height: 600px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+@media (min-width: 601px) {
+    .stk-container {
+        padding: 1rem 0;
+    }
+}
+
+
+/* =========================================================
+   PROMO HERO
+   ========================================================= */
+
+.promo-hero {
+    margin-bottom: 15px;
+    text-align: center;
+    border-radius: var(--stk-border-radius);
+}
+
+.promo-hero h1 {
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+    color: var(--stk-color-text-primary);
+}
+
+.promo-hero img {
+    width: 100%;
+    border-radius: var(--stk-border-radius);
+    box-shadow: var(--stk-shadow);
+}
+
+@media (min-width: 601px) {
+    .promo-hero h1 {
+        font-size: 2rem;
+    }
+}
+
+
+/* =========================================================
+   NUMBER COMPONENTS
+   ========================================================= */
+
+.circle-number,
+.rounded-box-number {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #ffffff;
+
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 36px;
+
+    color: #ffffff;
+    background-color: transparent;
+}
+
+.circle-number {
+    border-radius: 50%;
+}
+
+.rounded-box-number {
+    border-radius: 5px;
+}
+
+
+/* =========================================================
+   HORIZONTAL CARDS
+   ========================================================= */
+
+.horizontal-cards {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.h-card {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    min-height: 180px;
+    padding: 1.5rem 1rem;
+
+    text-align: center;
+
+    background: var(--stk-color-secondary);
+    border-radius: var(--stk-border-radius);
+    box-shadow: var(--stk-shadow);
+}
+
+.h-card h3,
+.h-card h4 {
+    margin-bottom: .5em;
+    color: var(--stk-color-text-primary);
+}
+
+.h-card p {
+    flex-grow: 1;
+
+    margin-top: 0;
+    margin-bottom: 1em;
+
+    color: var(--stk-color-muted);
+    line-height: 1.3;
+}
+
+@media (max-width: 600px) {
+    .horizontal-cards {
+        flex-direction: column;
+    }
+}
+
+@media (min-width: 601px) {
+    .h-card {
+        flex: 1 1 260px;
+    }
+}
+
+
+/* =========================================================
+   PROMO INFO
+   ========================================================= */
+
+.promo-info {
+    margin: 1.5rem 0 1rem;
+    text-align: center;
+}
+
+
+/* =========================================================
+   GENERAL CTA
+   ========================================================= */
+
+.cta-promo {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    width: 100%;
+
+    text-align: center;
+}
+
+.cta-btn {
+    width: 190px;
+    padding: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        180deg,
+        #1a8cff,
+        #007BFF
+    );
+
+    color: #ffffff;
+
+    font-family: var(--stk-font-base);
+    font-weight: 700;
+
+    cursor: pointer;
+    text-align: center;
+
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .25);
+
+    transition: all .25s ease;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+
+    background: linear-gradient(
+        180deg,
+        #2a98ff,
+        #006ae0
+    );
+
+    box-shadow: 0 5px 12px rgba(0, 123, 255, .45);
+}
+
+.cta-btn:active {
+    transform: translateY(1px) scale(.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .30);
+}
+
+.cta-promo a {
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+
+    .cta-promo {
+        gap: 12px;
+    }
+
+    .cta-promo a {
+        flex: 1;
+        max-width: 150px;
+        text-decoration: none;
+    }
+
+    .cta-promo .cta-btn {
+        width: 100%;
+        padding: 10px 8px;
+
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+
+/* =========================================================
+   ACCORDION
+   ========================================================= */
+
+.stk-accordion {
+    width: 100%;
+    margin: 0;
+}
+
+.stk-accordion input[type="checkbox"] {
+    display: none;
+}
+
+.stk-accordion label {
+    display: block;
+
+    margin-bottom: .5em;
+    padding: 1em 1.5em;
+
+    border: var(--stk-border-accordion);
+    border-radius: var(--stk-border-radius);
+
+    background: var(--stk-color-accordion-accent);
+    color: var(--stk-color-text-primary);
+
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: background .2s;
+}
+
+.stk-accordion label:hover {
+    background: var(--stk-color-accordion-hover-accent);
+}
+
+.stk-accordion label:focus {
+    outline: 2px solid var(--stk-color-accent);
+    outline-offset: 2px;
+}
+
+.stk-accordion label:active {
+    transform: scale(.98);
+}
+
+.stk-accordion .content {
+    max-height: 0;
+    padding: 0 1.5em;
+
+    overflow: hidden;
+
+    background: var(--stk-color-secondary);
+    border-radius: var(--stk-border-radius);
+
+    transition: max-height .3s ease;
+}
+
+.stk-accordion .content a {
+    color: var(--stk-color-accent);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.stk-accordion input[type="checkbox"]:checked ~ .content {
+    max-height: 100%;
+    padding: 1.5em .5rem;
+
+    transition: max-height .5s ease;
+}
+
+@media (min-width: 601px) {
+    .stk-accordion input[type="checkbox"]:checked ~ .content {
+        padding: 1.5em 1rem;
+    }
+}
+
+
+/* =========================================================
+   LISTS
+   ========================================================= */
+
+.unordered {
+    list-style-type: disc;
+    color: #b0b3c6;
+    text-align: left;
+}
+
+.inner_uls {
+    list-style-type: circle;
+    color: #b0b3c6;
+    text-align: left;
+}
+
+.ordered {
+    list-style-type: decimal;
+    color: #b0b3c6;
+    text-align: left;
+}
+
+.lists {
+    margin: 10px 5px;
+
+    color: #b0b3c6;
+
+    text-align: justify;
+    line-height: 1.4;
+}
+
+@media (min-width: 601px) {
+    .lists {
+        margin: 8px 8px 2.5px 15px;
+    }
+}
+
+
+/* =========================================================
+   HOVER SUBTITLE
+   ========================================================= */
+
+.hover-subtitulo {
+    position: relative;
+    display: inline-block;
+
+    cursor: pointer;
+
+    transition: color .3s ease;
+}
+
+.hover-subtitulo::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+
+    width: 0;
+    height: 2px;
+
+    background: #007BFF;
+
+    transform: translateX(-50%);
+
+    transition: all .4s ease;
+}
+
+.hover-subtitulo:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, .60);
+}
+
+.hover-subtitulo:hover::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+table {
+    border-collapse: collapse;
+}
+
+td {
+    padding: 15px;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #1a2c38;
+    color: #b0b3c6;
+}
+
+tr:nth-child(odd) {
+    background-color: #213743;
+    color: #b0b3c6;
+}
+
+th {
+    padding: 15px;
+
+    background-color: #1a2c38;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   IMAGE CONTAINER
+   ========================================================= */
+
+.image-container {
+    display: flex;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    overflow-x: auto;
+
+    scroll-behavior: smooth;
+}
+
+.image-container a {
+    flex: 0 0 auto;
+}
+
+.image-container img {
+    width: 150px;
+    height: auto;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .20);
+
+    transition: transform .2s ease;
+}
+
+.image-container a:hover img {
+    transform: scale(1.05) translateY(-5px);
+}
+
+
+/* =========================================================
+   THUMBNAIL + TEXT
+   ========================================================= */
+
+.contenedor-2 {
+    display: flex;
+
+    width: 87%;
+    max-width: 1200px;
+
+    margin: 40px auto;
+
+    gap: 30px;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.image-1 {
+    flex: 0 0 30%;
+
+    min-height: 200px;
+
+    aspect-ratio: 1 / 1;
+
+    border-radius: 8px;
+
+    background:
+        url("https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2586/Stream_Fighters_6.webp")
+        no-repeat
+        center;
+
+    background-size: contain;
+}
+
+.image-2 {
+    flex: 0 0 30%;
+
+    min-height: 200px;
+
+    aspect-ratio: 1 / 1;
+
+    border-radius: 8px;
+
+    background:
+        url("https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2590/Guante_SF5.webp")
+        no-repeat
+        center;
+
+    background-size: contain;
+}
+
+.image-3 {
+    flex: 0 0 30%;
+
+    min-height: 200px;
+
+    aspect-ratio: 1 / 1;
+
+    border-radius: 8px;
+
+    background:
+        url("https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2062/Libertadores_live.webp")
+        no-repeat
+        center;
+
+    background-size: contain;
+}
+
+.contenido {
+    flex: 0 0 60%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.title {
+    color: #ffffff;
+
+    font-size: 1.3rem;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+.parrafo {
+    color: #d1d5db;
+
+    font-size: 1rem;
+    line-height: 1.6;
+
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+
+    .contenedor-2 {
+        width: 92%;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 15px;
+
+        text-align: left;
+    }
+
+    .image-1,
+    .image-2 {
+        width: 170px;
+        height: 120px;
+
+        margin-bottom: 5px;
+
+        border-radius: 8px;
+
+        background-size: contain;
+    }
+
+    .contenido {
+        width: 100%;
+
+        gap: 8px;
+
+        text-align: left;
+    }
+
+    .title {
+        font-size: 1.1rem;
+    }
+
+    .parrafo {
+        font-size: .95rem;
+    }
+}
+
+
+/* =========================================================
+   PROMO IMAGE
+   ========================================================= */
+
+@media (min-width: 768px) {
+
+    .promo-img {
+        width: 50vw;
+        max-width: 600px;
+        max-height: 500px;
+    }
+}
+
+
+/* =========================================================
+   GENERAL CONTENT CONTAINER
+   ========================================================= */
+
+.contenedor {
+    width: 90%;
+    max-width: 600px;
+
+    margin: auto;
+    padding: 10px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   VIDEO
+   ========================================================= */
+
+.video-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 800px;
+
+    height: 0;
+
+    margin: 30px auto;
+    padding-bottom: 56.25%;
+}
+
+.video-container iframe {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 12px;
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLE
+   ========================================================= */
+
+.responsive-wrapper {
+    width: 100%;
+
+    display: flex;
+    justify-content: flex-start;
+}
+
+.responsive-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    table-layout: auto;
+}
+
+.responsive-table th,
+.responsive-table td {
+    padding: 10px;
+
+    vertical-align: top;
+
+    text-align: left;
+
+    white-space: normal;
+    word-break: break-word;
+}
+
+.responsive-table th {
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        overflow-x: hidden !important;
+    }
+
+    .responsive-wrapper {
+        display: flex;
+        justify-content: center;
+
+        padding: 0 5vw;
+    }
+
+    .responsive-table {
+        width: 100%;
+        max-width: 600px;
+
+        margin: 0 auto;
+
+        border: none;
+    }
+
+    .responsive-table,
+    .responsive-table tbody,
+    .responsive-table tr,
+    .responsive-table td {
+        display: block;
+
+        width: 100%;
+
+        box-sizing: border-box;
+    }
+
+    .responsive-table thead {
+        display: none;
+    }
+
+    .responsive-table tr {
+        margin-bottom: 15px;
+        padding: 10px;
+
+        border: 1px solid rgba(255, 255, 255, .10);
+        border-radius: 8px;
+
+        background: rgba(255, 255, 255, .03);
+    }
+
+    .responsive-table td {
+        padding: 8px 5px;
+
+        text-align: left;
+    }
+
+    .responsive-table td::before {
+        content: attr(data-label);
+
+        display: block;
+
+        margin-bottom: 5px;
+
+        color: #cccccc;
+
+        font-size: .9em;
+        font-weight: bold;
+    }
+}
+
+
+/* =========================================================
+   STREAM FIGHTERS 5
+   CARTELERA
+   ========================================================= */
+
+.sf5-fights-section {
+    width: 100%;
+
+    margin: 2.25rem 0 2rem;
+}
+
+
+/* ---------------------------------------------------------
+   HEADER
+   --------------------------------------------------------- */
+
+.sf5-fights-header {
+    margin-bottom: 1rem;
+}
+
+.sf5-fights-title {
+    margin: 0;
+
+    color: var(--stk-color-text-primary);
+
+    font-size: 1.45rem;
+    line-height: 1.15;
+    font-weight: 900;
+}
+
+.sf5-fights-subtitle {
+    margin: .45rem 0 0;
+
+    color: var(--stk-color-text);
+
+    font-size: .95rem;
+    line-height: 1.45;
+}
+
+.sf5-fights-count {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: .75rem;
+    padding: 6px 10px;
+
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 999px;
+
+    background: rgba(15, 33, 46, .75);
+
+    color: #ffffff;
+
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+
+    text-transform: uppercase;
+}
+
+
+/* ---------------------------------------------------------
+   GRID
+   Desktop: 2 cards
+   --------------------------------------------------------- */
+
+.sf5-fights-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+
+/* ---------------------------------------------------------
+   FIGHT CARD
+   --------------------------------------------------------- */
+
+.sf5-fight-card {
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 14px;
+
+    background: var(--stk-color-secondary);
+
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+
+    transition:
+        transform .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease;
+}
+
+.sf5-fight-card:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(0, 123, 255, .42);
+
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .24);
+}
+
+
+/* ---------------------------------------------------------
+   IMAGE
+   --------------------------------------------------------- */
+
+.sf5-fight-media {
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #111824;
+
+    line-height: 0;
+}
+
+.sf5-fight-media img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* ---------------------------------------------------------
+   CARD BODY
+   --------------------------------------------------------- */
+
+.sf5-fight-body {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 14px;
+}
+
+
+/* ---------------------------------------------------------
+   STATUS
+   --------------------------------------------------------- */
+
+.sf5-fight-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    margin-bottom: 10px;
+
+    color: #77ff78;
+
+    font-size: .68rem;
+    font-weight: 900;
+    letter-spacing: .04em;
+
+    text-transform: uppercase;
+}
+
+.sf5-fight-status::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex: 0 0 7px;
+
+    border-radius: 50%;
+
+    background: #00e701;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 231, 1, .12);
+}
+
+
+/* ---------------------------------------------------------
+   FIGHTER NAMES
+   --------------------------------------------------------- */
+
+.sf5-fight-names {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 16px;
+}
+
+.sf5-fighter {
+    min-width: 0;
+
+    color: #ffffff;
+
+    font-size: .9rem;
+    line-height: 1.15;
+    font-weight: 900;
+
+    overflow-wrap: anywhere;
+}
+
+.sf5-fighter:last-child {
+    text-align: right;
+}
+
+
+/* ---------------------------------------------------------
+   VS BADGE
+   --------------------------------------------------------- */
+
+.sf5-vs {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 34px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #1a8cff,
+            #007BFF
+        );
+
+    color: #ffffff;
+
+    font-size: .72rem;
+    font-weight: 900;
+
+    box-shadow:
+        0 4px 10px rgba(0, 123, 255, .24);
+}
+
+
+/* ---------------------------------------------------------
+   MULTI FIGHT
+   --------------------------------------------------------- */
+
+.sf5-fight-names--multi {
+    grid-template-columns: 1fr;
+
+    text-align: center;
+}
+
+.sf5-fight-names--multi .sf5-fighter {
+    text-align: center;
+
+    font-size: .86rem;
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   CTA PRINCIPAL
+   IMPORTANTE:
+   Alta especificidad para evitar que el CMS sobrescriba
+   el background del <a>
+   ========================================================= */
+
+.sf5-fights-section a.sf5-fight-cta {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    min-height: 48px !important;
+
+    margin-top: auto !important;
+
+    padding: 12px 18px !important;
+
+    border: 1px solid #2997FF !important;
+    border-radius: 9px !important;
+
+    background-color: #007BFF !important;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            #1A8CFF 0%,
+            #007BFF 100%
+        ) !important;
+
+    color: #ffffff !important;
+
+    font-family: var(--stk-font-base) !important;
+
+    font-size: .90rem !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+
+    cursor: pointer !important;
+
+    box-shadow:
+        0 5px 12px rgba(0, 123, 255, .30),
+        inset 0 1px 0 rgba(255, 255, 255, .15) !important;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        filter .2s ease,
+        background .2s ease !important;
+}
+
+
+/* Visited */
+
+.sf5-fights-section a.sf5-fight-cta:visited {
+    background-color: #007BFF !important;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            #1A8CFF 0%,
+            #007BFF 100%
+        ) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* Hover */
+
+.sf5-fights-section a.sf5-fight-cta:hover {
+    transform: translateY(-2px);
+
+    background-color: #006AE0 !important;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            #2A98FF 0%,
+            #006AE0 100%
+        ) !important;
+
+    color: #ffffff !important;
+
+    filter: brightness(1.06);
+
+    box-shadow:
+        0 8px 18px rgba(0, 123, 255, .40),
+        inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+}
+
+
+/* Active */
+
+.sf5-fights-section a.sf5-fight-cta:active {
+    transform: translateY(0) scale(.99);
+
+    background-color: #006AE0 !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 3px 8px rgba(0, 123, 255, .28) !important;
+}
+
+
+/* Keyboard */
+
+.sf5-fights-section a.sf5-fight-cta:focus-visible {
+    outline:
+        3px solid rgba(255, 255, 255, .90) !important;
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   FOOTER CTA
+   ========================================================= */
+
+.sf5-fights-footer {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 18px;
+}
+
+.sf5-fights-all-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+
+    padding: 11px 20px;
+
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 9px;
+
+    background: #213743;
+
+    color: #ffffff !important;
+
+    font-size: .84rem;
+    font-weight: 900;
+
+    text-align: center;
+    text-decoration: none !important;
+
+    transition:
+        transform .2s ease,
+        background .2s ease;
+}
+
+.sf5-fights-all-cta:hover,
+.sf5-fights-all-cta:focus-visible {
+    transform: translateY(-2px);
+
+    background: #2f4553;
+}
+
+.sf5-fights-all-cta:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, .75);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   STREAM FIGHTERS MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .sf5-fights-section {
+        margin: 1.8rem 0 1.6rem;
+    }
+
+    .sf5-fights-title {
+        font-size: 1.28rem;
+    }
+
+    .sf5-fights-subtitle {
+        font-size: .9rem;
+    }
+
+    /* Una pelea por fila */
+
+    .sf5-fights-grid {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    .sf5-fight-card {
+        border-radius: 12px;
+    }
+
+    .sf5-fight-body {
+        padding: 13px;
+    }
+
+    .sf5-fight-names {
+        margin-bottom: 14px;
+    }
+
+    .sf5-fighter {
+        font-size: .86rem;
+    }
+
+    .sf5-vs {
+        width: 32px;
+        height: 32px;
+
+        flex-basis: 32px;
+
+        font-size: .68rem;
+    }
+
+    /* CTA más grande para interacción táctil */
+
+    .sf5-fights-section a.sf5-fight-cta {
+        min-height: 52px !important;
+
+        padding: 14px 18px !important;
+
+        font-size: .95rem !important;
+
+        border-radius: 9px !important;
+    }
+
+    .sf5-fights-all-cta {
+        width: 100%;
+
+        min-height: 50px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION / ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sf5-fight-card,
+    .sf5-fight-cta,
+    .sf5-fights-all-cta,
+    .cta-btn,
+    .image-container img {
+        transition: none !important;
+    }
+
+    .sf5-fight-card:hover,
+    .sf5-fights-section a.sf5-fight-cta:hover,
+    .sf5-fights-all-cta:hover,
+    .cta-btn:hover,
+    .image-container a:hover img {
+        transform: none;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <article>
+            <div class="stk-container">
+                <h2>
+                    ¡Apuéstale a tus favoritos y llévate recompensas de "knock out"
+                </h2>
+                <p>
+                    ¡Prepárense, Stakers! El 14 de noviembre, el Coliseo Medplus en Bogotá se enciende con Stream Fighters 5. Regístrate, deposita y apuesta con nosotros: tu apoyo se convierte en premios.  
+                </p>
+
+                <div class="contenedor-2">
+                    <div class="image-1"></div>
+                    <div class="contenido">
+                    <div class="title"></div>
+                    <div class="parrafo">
+                        <h2>
+                            ¿Eres nuevo en Stake? ¡Te damos 20 giros gratis de Casino!
+                        </h2>
+                        <ul class="unordered">
+                            <li>
+                                Regístrate en stake.com.co con el código <b>SF5</b>
+                            </li>
+                            <li>
+                                Cumple con el proceso de verificación
+                            </li>
+                            <li>
+                                🎰Recibe 20 Free Spins de $500 COP para jugar en Big Bass Boxing Bonus Round
+                            </li>
+                        </ul>
+                        <div class="cta-promo">
+                            <a href="https://stake.com.co/es/promociones/sf5?btag=SF5&modal=registerModal">
+                                <button class="cta-btn">
+                                    Registrate Aquí 
+                                </button>
+                            </a>
+                        </div>
+                    </div>  
+                    </div> 
+                </div> 
+            <br>
+
+            <p>¡Si te registras con el código SF5 y dejas tu cuenta activa y verificada, participas por un bono de $1'000.000!</p>
+            <h2>
+                ¿Ya tienes a tu favorito?  
+            </h2>
+                <div class="contenedor-2">
+                    <div class="image-2"></div>
+                    <div class="contenido">
+                    <div class="title"></div>
+                    <div class="parrafo">
+                        <h3 style="color: aliceblue;">
+                            Apuesta segura en SF5  
+                        </h3>
+                        <p>
+                            Si pierdes tu primera apuesta en SF5, te devolvemos el 100% en una freebet de hasta $50.000 COP.  
+                        </p>
+                        <ul class="unordered">
+                            <li>
+                                 Solo apuestas con dinero real, sin cashout  
+                            </li>
+                            <li>
+                                 Una vez por usuario  
+                            </li>
+                            <li>
+                                Freebet válida 5 días, para multis con cuota entre 3.0 y 10.0  
+                            </li>
+                        </ul>
+                        <div class="cta-promo">
+                            <a href="/deportes/boxing/world/stream-fighters-5">
+                                <button class="cta-btn">
+                                    Apostar Ahora
+                                </button>
+                            </a>
+                        </div>
+                    </div>  
+                    </div> 
+                </div> 
+
+
+
+            <!-- STREAM FIGHTERS 5 - CARTELERA -->
+            <section class="sf5-fights-section" aria-labelledby="sf5-fights-title">
+                <header class="sf5-fights-header">
+                    <h2 id="sf5-fights-title" class="sf5-fights-title">Los duelos que harán historia</h2>
+                    <p class="sf5-fights-subtitle">
+                        Conoce la cartelera de Stream Fighters 5 y apóyale a tu favorito.
+                    </p>
+                    <span class="sf5-fights-count">10 peleas confirmadas</span>
+                </header>
+
+                <div class="sf5-fights-grid">
+                    <!-- PELEA 1 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2603/ElAgropecuario_Daren.webp"
+                                alt="El Agropecuario versus Daren en Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names" aria-label="El Agropecuario versus Daren">
+                                <span class="sf5-fighter">El Agropecuario</span>
+                                <span class="sf5-vs" aria-hidden="true">VS</span>
+                                <span class="sf5-fighter">Daren</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="https://stake.com.co/deportes/boxing/world/stream-fighters-5/daren-vs-el-agropecuario/event/29398390?btag=SF5"
+                                aria-label="Apostar en El Agropecuario versus Daren"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="el-agropecuario-vs-daren"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PELEA 2 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2602/Alexa_Karola_Beba_Yaya.webp"
+                                alt="Alexa, Karola, Beba y Yaya en el Popurrí de Mujeres de Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names sf5-fight-names--multi" aria-label="Popurrí de Mujeres: Alexa versus Karola versus Beba versus Yaya">
+                                <span class="sf5-fighter">Popurrí de Mujeres · Alexa vs Karola vs Beba vs Yaya</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="/deportes/boxing/world/stream-fighters-5-popurri?btag=SF5"
+                                aria-label="Apostar en el Popurrí de Mujeres: Alexa, Karola, Beba y Yaya"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="alexa-vs-karola-vs-beba-vs-yaya"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PELEA 3 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2601/Herrera_JHdelaCruz.webp"
+                                alt="Herrera versus JH de la Cruz en Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names" aria-label="Herrera versus JH de la Cruz">
+                                <span class="sf5-fighter">Herrera</span>
+                                <span class="sf5-vs" aria-hidden="true">VS</span>
+                                <span class="sf5-fighter">JH de la Cruz</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="/deportes/boxing/world/stream-fighters-5/herrera-vs-jh-de-la-cruz/event/29398357?btag=SF5"
+                                aria-label="Apostar en Herrera versus JH de la Cruz"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="herrera-vs-jh-de-la-cruz"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PELEA 4 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2600/LaDivaza_LaValdiri.webp"
+                                alt="La Divaza versus La Valdiri en Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names" aria-label="La Divaza versus La Valdiri">
+                                <span class="sf5-fighter">La Divaza</span>
+                                <span class="sf5-vs" aria-hidden="true">VS</span>
+                                <span class="sf5-fighter">La Valdiri</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="/deportes/boxing/world/stream-fighters-5/la-valdiri-vs-divaza/event/29401065?btag=SF5"
+                                aria-label="Apostar en La Divaza versus La Valdiri"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="la-divaza-vs-la-valdiri"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PELEA 5 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2599/ReydelaCity_Wegotkicks__1_.webp"
+                                alt="Rey de la City versus We Got Kicks en Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names" aria-label="Rey de la City versus We Got Kicks">
+                                <span class="sf5-fighter">Rey de la City</span>
+                                <span class="sf5-vs" aria-hidden="true">VS</span>
+                                <span class="sf5-fighter">We Got Kicks</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="/deportes/boxing/world/stream-fighters-5/wegotkicks-vs-rey-de-la-city/event/29398370?btag=SF5"
+                                aria-label="Apostar en Rey de la City versus We Got Kicks"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="rey-de-la-city-vs-we-got-kicks"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PELEA 6 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2604/RobotW_RobotB.webp"
+                                alt="Robot Westcol versus Robot Blessd en Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names" aria-label="Robot Westcol versus Robot Blessd">
+                                <span class="sf5-fighter">Robot Westcol</span>
+                                <span class="sf5-vs" aria-hidden="true">VS</span>
+                                <span class="sf5-fighter">Robot Blessd</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="/deportes/boxing/world/stream-fighters-5/westcol-vs-blessd/event/29401085?btag=SF5"
+                                aria-label="Apostar en Robot Westcol versus Robot Blessd"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="robot-westcol-vs-robot-blessd"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PELEA 7 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2597/Samantha_Cami.webp"
+                                alt="Samantha Correa versus Cami Pulgarín en Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names" aria-label="Samantha Correa versus Cami Pulgarín">
+                                <span class="sf5-fighter">Samantha Correa</span>
+                                <span class="sf5-vs" aria-hidden="true">VS</span>
+                                <span class="sf5-fighter">Cami Pulgarín</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="/deportes/boxing/world/stream-fighters-5/cami-pulgarin-vs-samantha-correa/event/29398410?btag=SF5"
+                                aria-label="Apostar en Samantha Correa versus Cami Pulgarín"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="samantha-correa-vs-cami-pulgarin"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PELEA 8 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2598/Sebastucho_Leandro.webp"
+                                alt="Sebastucho versus Leandro en Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names" aria-label="Sebastucho versus Leandro">
+                                <span class="sf5-fighter">Sebastucho</span>
+                                <span class="sf5-vs" aria-hidden="true">VS</span>
+                                <span class="sf5-fighter">Leandro</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="/deportes/boxing/world/stream-fighters-5/leandro-vs-sebastucho/event/29398345?btag=SF5"
+                                aria-label="Apostar en Sebastucho versus Leandro"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="sebastucho-vs-leandro"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PELEA 9 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2595/Valentino_Emiro.webp"
+                                alt="Valentino versus Emiro en Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names" aria-label="Valentino versus Emiro">
+                                <span class="sf5-fighter">Valentino</span>
+                                <span class="sf5-vs" aria-hidden="true">VS</span>
+                                <span class="sf5-fighter">Emiro</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="/deportes/boxing/world/stream-fighters-5/valentino-vs-emiro/event/29398363?btag=SF5"
+                                aria-label="Apostar en Valentino versus Emiro"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="valentino-vs-emiro"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PELEA 10 -->
+                    <article class="sf5-fight-card">
+                        <div class="sf5-fight-media">
+                            <img
+                                src="https://i2.stake.com.co/stake_uploads/97/image_folder_item/image/2596/Willito_Lonche_Incognito_Chanty.webp"
+                                alt="Willito & Lonche versus Chanty & Incognito en Stream Fighters 5"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+
+                        <div class="sf5-fight-body">
+                            <span class="sf5-fight-status">Apuestas abiertas</span>
+
+                            <div class="sf5-fight-names" aria-label="Willito & Lonche versus Chanty & Incognito">
+                                <span class="sf5-fighter">Willito & Lonche</span>
+                                <span class="sf5-vs" aria-hidden="true">VS</span>
+                                <span class="sf5-fighter">Chanty & Incognito</span>
+                            </div>
+
+                            <a
+                                class="sf5-fight-cta"
+                                href="/deportes/boxing/world/stream-fighters-5/wilito-and-lonche-vs-chanty-incognito/event/29401088?btag=SF5"
+                                aria-label="Apostar en Willito & Lonche versus Chanty & Incognito"
+                                data-track="sf5-fight-bet-click"
+                                data-fight="willito-lonche-vs-chanty-incognito"
+                            >
+                                Apuesta aquí
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="sf5-fights-footer">
+                    <a
+                        class="sf5-fights-all-cta"
+                        href="/deportes/boxing/world/stream-fighters-5?btag=SF5"
+                        data-track="sf5-all-fights-click"
+                    >
+                        Ver todos los enfrentamientos
+                    </a>
+                </div>
+            </section>
+
+            <details style="width: 90%; max-width: 700px; text-align: center; margin: auto; display: block; border-radius: 8px; border: 1px solid #ccc; background: #1c2838; padding: 4px;">
+            <summary style="font-weight: bold; cursor: pointer; padding: 10px; list-style: none;">
+                Términos & Condiciones ▼
+            </summary>
+
+            <div class="contenedor">
+                <h2 style="color: aliceblue;">Código de registro SF5</h2>
+                <p style="text-align: justify;">Stake Colombia S.A.S. (en adelante, “Stake Colombia”) está comprometido en ofrecerte una mejor experiencia en la plataforma stake.com.co (en adelante, la “Plataforma”) y, con el fin de fidelizar a nuestros clientes, promocionar nuestros servicios y que continúes disfrutando de tu actividad de juego, te traemos esta promoción (en adelante, la “Promoción”).</p>
+                <p style="text-align: justify;">En caso de estar interesado en participar en la Promoción, por favor lee los siguientes Términos y Condiciones (en adelante, los “Términos y Condiciones”), con el fin de informarte lo que debes tener en cuenta para aprovecharla, determinar si calificas y las condiciones de aplicación de la Promoción.</p>
+
+                <h3>1. Vigencia de la Promoción</h3>
+                <p style="text-align: justify;">La Promoción estará vigente desde el 13 de septiembre de 2026 hasta el 31 de diciembre de 2026.</p>
+                <p style="text-align: justify;">Stake Colombia se reserva el derecho de modificar o cancelar la Promoción, en cualquier momento. Los Términos y Condiciones de la Promoción estarán siempre disponibles en la Plataforma, por lo que es tu responsabilidad revisarlos periódicamente para mantenerte informado sobre cualquier cambio.</p>
+                <p style="text-align: justify;">En caso de cancelación de la Promoción, Stake Colombia no será responsable de compensaciones, indemnizaciones ni beneficios adicionales para los usuarios.</p>
+
+                <h3>2. Mecánica de la Promoción</h3>
+                <p style="text-align: justify;">Para participar en esta Promoción y recibir $10.000 COP en Free Spins (20 giros de $500 COP cada uno) para utilizar exclusivamente en el juego Big Bass Boxing Bonus Round, sigue estos pasos:</p>
+                <p style="text-align: justify;"><b>Paso 1 – Regístrate:</b> Crea una cuenta nueva en la Plataforma e ingresa el código promocional SF5 en el campo “código de afiliado” del formulario de registro.</p>
+                <p style="text-align: justify;"><b>Paso 2 – Verifica tu cuenta:</b> Una vez registrado, completa el proceso de verificación de identidad subiendo los documentos requeridos por la Plataforma. Tu cuenta debe quedar activa y verificada para continuar.</p>
+                <p style="text-align: justify;"><b>Paso 3 – Recibe tus Free Spins:</b> Una vez verificada tu cuenta, recibirás automáticamente las Free Spins, las cuales podrás utilizar conforme a las condiciones establecidas en la sección 2.1.</p>
+
+                <h3>2.1. Requisitos para usar las Free Spins</h3>
+                <ul class="unordered">
+                    <li class="lists">El usuario tendrá tres (3) días calendario, contados a partir de la acreditación, para utilizarlas. Vencido este plazo, las Free Spins expirarán.</li>
+                    <li class="lists">Están sujetas a un requisito de apuesta (rollover) de 25x y únicamente podrán utilizarse en el juego Big Bass Boxing Bonus Round.</li>
+                    <li class="lists">La ganancia máxima por usuario derivada de las Free Spins es de $100.000 COP.</li>
+                    <li class="lists">Son personales e intransferibles y no son canjeables por dinero en efectivo ni por ningún otro beneficio.</li>
+                </ul>
+
+                <h3>3. Requisitos para participar en la Promoción</h3>
+                <ul class="unordered">
+                    <li class="lists"><b>Residencia y mayoría de edad:</b> Debes residir en Colombia y encontrarte en el país al momento de participar en la Promoción. Además, debes ser mayor de edad según la normatividad colombiana vigente al momento de tu participación.</li>
+                    <li class="lists"><b>Registro y verificación:</b> Debes estar registrado en la Plataforma y tener una cuenta de juego abierta en estado activo y verificada. Si aún no has verificado tu cuenta de juego, o si la verificación resulta rechazada, no calificarás para la Promoción. Tienes hasta treinta (30) días calendario para verificar tu cuenta, por lo que debes asegurarte de completar el proceso antes de participar en la Promoción.</li>
+                    <li class="lists"><b>Aceptación de Términos y Condiciones:</b> Antes de acceder a la Promoción y activar tu beneficio, debes haber aceptado estos Términos y Condiciones, así como los Términos y Condiciones Generales de Stake Colombia, los cuales pueden ser consultados en el siguiente enlace: <a href="https://stake.com.co/es/terminos-y-condiciones" target="_blank">https://stake.com.co/es/terminos-y-condiciones</a>.</li>
+                    <li class="lists"><b>Protección de Datos Personales:</b> Al participar en la Promoción, aceptas el tratamiento de tus datos personales conforme a la Política de Protección de Datos de Stake Colombia. La información suministrada será utilizada exclusivamente para la gestión de la Promoción y en cumplimiento de las obligaciones legales aplicables. Puedes consultar nuestra Política de Protección y Tratamiento de Datos Personales en el siguiente enlace: <a href="https://stake.com.co/es/politica-de-proteccion" target="_blank">https://stake.com.co/es/politica-de-proteccion</a>.</li>
+                </ul>
+
+                <h3>4. Procedimiento para activar la Promoción</h3>
+                <ul class="unordered">
+                    <li class="lists"><b>a. Regístrate:</b> Crea una cuenta nueva en la Plataforma e ingresa el código promocional SF5 en el campo “código de afiliado” del formulario de registro.</li>
+                    <li class="lists"><b>b. Verifica tu cuenta:</b> Dirígete a la sección de configuración de tu cuenta y carga los documentos de identidad requeridos. La Promoción se activará únicamente una vez tu cuenta haya sido validada y se encuentre verificada.</li>
+                    <li class="lists"><b>c. Recibe tus Free Spins:</b> Una vez verificada tu cuenta, las 20 Free Spins de $500 COP cada una se acreditarán automáticamente en tu cuenta, sin necesidad de realizar ninguna acción adicional.</li>
+                </ul>
+
+                <h3>5. Exclusiones de la Promoción</h3>
+                <p style="text-align: justify;">Stake Colombia se reserva el derecho de permitir la participación en la Promoción a:</p>
+                <ul class="unordered">
+                    <li class="lists"><b>Usuarios restringidos:</b> Usuarios con cuentas bloqueadas, restringidas, suspendidas o en proceso de verificación.</li>
+                    <li class="lists"><b>Usuarios con sanciones previas:</b> Usuarios que hayan incumplido previamente los Términos y Condiciones de Stake Colombia o que hayan sido sancionados por fraude o actividad irregular, no podrán acceder a la Promoción.</li>
+                    <li class="lists"><b>Usuarios con restricciones legales:</b> Usuarios que, por la regulación vigente en Colombia, no puedan acceder a este tipo de promociones, incluyendo aquellos que se encuentren autoexcluidos de la Plataforma de Stake Colombia.</li>
+                </ul>
+
+                <h3>6. Disposiciones generales</h3>
+                <ul class="unordered">
+                    <li class="lists"><b>Modificaciones y cancelaciones:</b> Stake Colombia se reserva el derecho de modificar o cancelar la Promoción en caso de fallos técnicos o cambios en las normas o regulaciones aplicables.</li>
+                    <li class="lists"><b>Exclusión de responsabilidad:</b> Stake Colombia no será responsable por interrupciones en la conexión de internet, fallos en dispositivos o cualquier otra circunstancia externa que afecte la participación del usuario en la Promoción.</li>
+                    <li class="lists"><b>Límite de uso:</b> La Promoción está limitada a una (1) por usuario.</li>
+                    <li class="lists"><b>Plazo para reclamaciones:</b> Cualquier reclamación relacionada con la presente Promoción —incluyendo, entre otras, aquellas referidas a la acreditación de Bonos— deberá ser presentada a más tardar dentro de los siete (7) días calendario siguientes a la fecha de finalización de la Promoción.</li>
+                    <li class="lists"><b>Jurisdicción:</b> Estos Términos y Condiciones son válidos únicamente en Colombia. Está prohibido el uso de VPNs, proxies, o cualquier otro método para modificar la ubicación geográfica con el fin de acceder a la Promoción, lo cual resultará en la cancelación de la participación en la misma, y demás sanciones mencionadas en estos Términos y los Términos y Condiciones Generales de Stake Colombia.</li>
+                    <li class="lists"><b>Verificación de identidad:</b> Stake Colombia puede solicitar información adicional en cualquier momento para validar la identidad de los usuarios, confirmar la titularidad de la cuenta de juego y verificar la legitimidad de las apuestas. El incumplimiento de estos requisitos podrá resultar en la cancelación del Promoción y/o la suspensión o cancelación de la cuenta de juego.</li>
+                    <li class="lists"><b>Conductas fraudulentas:</b> Stake Colombia se reserva el derecho de cancelar tu participación en la Promoción y/o suspender o cancelar tu cuenta de juego, si detectamos conductas irregulares, fraude o acciones contrarias a la ley, a estos Términos y Condiciones o a los Términos y Condiciones Generales de Stake Colombia.</li>
+                </ul>
+
+                <p style="text-align: justify;">Las conductas fraudulentas incluyen, pero no se limitan a:</p>
+                <ul class="unordered">
+                    <li class="lists">Uso de múltiples nombres de usuario.</li>
+                    <li class="lists">Apertura de más de una (1) cuenta de juego desde la misma IP.</li>
+                    <li class="lists">Registro con información falsa.</li>
+                    <li class="lists">Presentación de documentos falsos o de terceros para la verificación de la cuenta de juego.</li>
+                </ul>
+                <p style="text-align: justify;">En tales casos, Stake Colombia no acreditará ganancias obtenidas a través de esta Promoción.</p>
+
+                <ul class="unordered">
+                    <li class="lists"><b>Reglas de juegos:</b> Aplican las reglas establecidas en los Términos y Condiciones de cada uno de los juegos de casino disponibles en la Plataforma de Stake Colombia.</li>
+                    <li class="lists"><b>Juego responsable:</b> La Promoción otorgada debe ser utilizada conforme a las Políticas de Juego Responsable de Stake Colombia, las cuales podrán ser consultadas en el siguiente enlace: en <a href="https://stake.com.co/es/juego-responsable" target="_blank">https://stake.com.co/es/juego-responsable</a>.</li>
+                    <li class="lists"><b>Acumulación de promociones:</b> Esta Promoción no es acumulable con otras ofertas o promociones vigentes ofrecidas por Stake Colombia, a menos que expresamente se indique lo contrario.</li>
+                </ul>
+
+                <p style="text-align: center;">Si tienes alguna duda o requieres información adicional, no dudes en contactarnos a través de nuestros Canales de Atención al Cliente <a href="mailto:soporte@stake.com.co">soporte@stake.com.co</a>.</p>
+                <p style="text-align: center;">Equipo de Stake Colombia.</p>
+            </div>
+        </details>
